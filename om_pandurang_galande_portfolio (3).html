@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmGalande - Portfolio</title>
+  <meta name="description" content="Om Galande - Data Annotation Associate skilled in text, image, audio, and video labeling, quality assurance, and AI/ML training data." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      background-color: #2563eb;
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass-nav {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Enhanced Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -18px) scale(1.06); }
+    }
+    .animate-blob {
+      animation: blobDrift 9s ease-in-out infinite;
+    }
+    .animate-blob-delay {
+      animation: blobDrift 11s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 2.6s ease-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Animated Gradient Name Shimmer */
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .animate-gradient-text {
+      background: linear-gradient(90deg, #1d4ed8, #0d9488, #4f46e5, #1d4ed8);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 5s ease infinite;
+    }
+    .dark .animate-gradient-text {
+      background: linear-gradient(90deg, #60a5fa, #2dd4bf, #818cf8, #60a5fa);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 5s ease infinite;
+    }
+
+    /* Hero Stagger Entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter {
+      opacity: 0;
+      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.12s; }
+    .hero-delay-2 { animation-delay: 0.24s; }
+    .hero-delay-3 { animation-delay: 0.36s; }
+
+    /* Skill Pill & Role Badge Pop */
+    .skill-pill {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .skill-pill:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 20px -6px rgba(37, 99, 235, 0.25);
+      border-color: #3b82f6;
+    }
+    .role-card {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .role-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.22);
+    }
+
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #2563eb, #14b8a6, #6366f1);
+      transition: width 0.08s linear;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300">
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- NAVIGATION BAR (Matches original nav items)               -->
+  <!-- ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="font-display font-bold text-lg text-brand-700 dark:text-brand-400 tracking-tight">
+          Om Galande
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#home" class="px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Home</a>
+          <a href="#profile" class="px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Profile</a>
+          <a href="#research" class="px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Highlights</a>
+          <a href="#programs" class="px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Skills</a>
+          <a href="#gallery" class="px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Showcase</a>
+          <a href="#contact" class="px-3.5 py-1.5 ml-1 text-sm font-semibold rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+          </button>
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#home" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+        <a href="#profile" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Profile</a>
+        <a href="#research" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Highlights</a>
+        <a href="#programs" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+        <a href="#gallery" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Showcase</a>
+        <a href="#contact" class="mobile-link block px-3 py-2 mt-1 rounded-lg text-sm font-semibold text-center bg-brand-600 text-white">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO SECTION                                              -->
+  <!-- ========================================================= -->
+  <section id="home" class="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20 bg-gradient-to-b from-blue-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 text-center">
+    <!-- Ambient floating gradient blobs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-brand-500/15 blur-3xl animate-blob"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-teal-400/15 blur-3xl animate-blob-delay"></div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Avatar loaded from Google Drive with OG initials fallback -->
+      <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-gradient-to-br from-brand-600 to-teal-500 text-white flex items-center justify-center font-display font-extrabold text-3xl sm:text-4xl shadow-xl shadow-brand-500/20 mb-6 ring-4 ring-white dark:ring-slate-900 animate-float animate-pulse-ring overflow-hidden">
+        <img src="https://drive.google.com/thumbnail?id=166qqDxsHn6Z-5gWDIN4WaespPlrCHUUo&sz=w1000" alt="Om Galande" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <span class="hidden w-full h-full items-center justify-center">OG</span>
+      </div>
+
+      <h1 class="hero-enter hero-delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+        <span class="animate-gradient-text">Om Galande</span>
+      </h1>
+
+      <p class="hero-enter hero-delay-2 text-lg sm:text-2xl font-medium text-slate-600 dark:text-slate-300 min-h-[2.2rem] mb-8">
+        Powering AI Systems through
+        <span id="typedText" class="text-brand-600 dark:text-brand-400 font-semibold"></span><span class="cursor-blink h-6 align-middle"></span>
+      </p>
+
+      <a href="#profile" class="hero-enter hero-delay-3 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-brand-600 hover:bg-brand-700 hover:scale-105 text-white font-semibold text-sm shadow-lg shadow-brand-600/25 transition-all duration-300">
+        <span>View Profile</span>
+        <i class="fa-solid fa-arrow-down text-xs animate-bounce"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PROFILE & ROLE BADGES (8 Interactive Badges)              -->
+  <!-- ========================================================= -->
+  <section id="profile" class="py-12 md:py-16 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-6">
+        Click any badge to view details
+      </p>
+      <div id="rolesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- CAREER HIGHLIGHTS & IMPACT                                -->
+  <!-- ========================================================= -->
+  <section id="research" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Experience &amp; Highlights
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+          Detail-oriented and tech-savvy Data Annotation Associate delivering high-accuracy training data for machine learning.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Experience & QA -->
+        <div class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Data Annotation Associate</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-500 mt-1 text-xs"></i><span>Freelance / Remote (May 2026 &ndash; Present).</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-500 mt-1 text-xs"></i><span>Maintained a 98%+ accuracy rate during periodic quality audits.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-500 mt-1 text-xs"></i><span>Annotated large volumes of text and image datasets for ML training.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-500 mt-1 text-xs"></i><span>Identified ambiguous data and collaborated to refine guidelines.</span></li>
+          </ul>
+        </div>
+
+        <!-- Platforms & Collaboration -->
+        <div class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 100ms;">
+          <div class="w-11 h-11 rounded-xl bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Tools &amp; Platforms</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i><span>Annotation Platforms: Labelbox and Prodigy.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i><span>Worked with Babel Audio, Appen Experts, and Oneforma.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i><span>Google Workspace, MS Office, and Slack for remote collaboration.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i><span>Consistent workflow and strict deadline adherence.</span></li>
+          </ul>
+        </div>
+
+        <!-- Certifications & Languages -->
+        <div class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 200ms;">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Certifications &amp; Languages</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i><span>Introduction to AI &amp; Machine Learning.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i><span>Data Labeling &amp; Annotation Workshop.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i><span>Claude 101 &amp; Claude Code 101.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i><span>Languages: Hindi (Native), Marathi (Native), English (Fluent).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- CORE SKILLS & TOOLKIT                                     -->
+  <!-- ========================================================= -->
+  <section id="programs" class="py-16 md:py-20 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+    <div id="courses" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white">Core Skills &amp; Toolkit</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+          Specialized in labeling, quality assurance, and remote AI data operations.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Data Annotation &amp; Labeling</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Labelbox &amp; Prodigy</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Quality Assurance</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Image, Text, Audio &amp; Video</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Basic AI/ML Concepts</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Attention to Detail</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Time Management</span>
+        <span class="skill-pill reveal px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium border border-slate-200 dark:border-slate-700 cursor-default">Remote Collaboration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SHOWCASE PLACEHOLDER                                      -->
+  <!-- ========================================================= -->
+  <section id="gallery" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white">Work Focus</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+          Core areas where I contribute accuracy, structure, and consistency to AI projects.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="reveal group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <img src="https://placehold.co/600x400/1d4ed8/ffffff?text=Text+%26+Image+Annotation" alt="Text & Image Annotation" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="p-4 text-sm font-semibold text-center">Text &amp; Image Labeling</div>
+        </div>
+        <div class="reveal group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 100ms;">
+          <img src="https://placehold.co/600x400/0d9488/ffffff?text=Audio+%26+Video+Labeling" alt="Audio & Video Labeling" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="p-4 text-sm font-semibold text-center">Audio &amp; Video Datasets</div>
+        </div>
+        <div class="reveal group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 200ms;">
+          <img src="https://placehold.co/600x400/4f46e5/ffffff?text=98%25%2B+Quality+Audits" alt="98%+ Quality Audits" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="p-4 text-sm font-semibold text-center">Quality Assurance &amp; Audits</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- CONTACT & FOOTER                                          -->
+  <!-- ========================================================= -->
+  <section id="contact" class="py-16 bg-brand-700 text-white text-center">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="font-display text-3xl font-extrabold mb-3">Om Pandurang Galande</h2>
+      <p class="text-blue-100 text-sm sm:text-base mb-6">
+        Available for Remote Data Annotation, Quality Assurance, and AI Training Data opportunities.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="mailto:omgalande5555@gmail.com" class="px-5 py-2.5 rounded-full bg-white text-brand-700 font-semibold text-sm hover:bg-blue-50 transition">
+          <i class="fa-solid fa-envelope mr-1.5"></i>omgalande5555@gmail.com
+        </a>
+        <a href="tel:9623882107" class="px-5 py-2.5 rounded-full bg-white/15 border border-white/30 text-white font-semibold text-sm hover:bg-white/25 transition">
+          <i class="fa-solid fa-phone mr-1.5"></i>+91 96238 82107
+        </a>
+        <a href="https://www.linkedin.com/in/om-galande-8141b3458/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-[#0a66c2] border border-white/20 text-white font-semibold text-sm hover:bg-[#004182] transition">
+          <i class="fa-brands fa-linkedin mr-1.5"></i>LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-6 bg-slate-950 text-slate-400 text-center text-xs border-t border-slate-800 space-y-3">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 shadow-sm">
+      <i class="fa-solid fa-eye text-brand-400"></i>
+      <span>Profile Views:</span>
+      <span id="viewCount" class="font-bold text-white tabular-nums">1</span>
+    </div>
+    <p>&copy; <span id="year"></span> Om Galande. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- ROLE DETAIL MODAL                                         -->
+  <!-- ========================================================= -->
+  <div id="roleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div id="roleModalContent" class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 transform transition-all scale-95 opacity-0">
+      <button id="closeModalBtn" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="mb-4">
+        <span id="modalBadge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-2"></span>
+        <h3 id="modalTitle" class="font-display font-bold text-xl text-slate-900 dark:text-white"></h3>
+      </div>
+      <p id="modalDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4"></p>
+      <ul id="modalPoints" class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-5"></ul>
+      <div class="flex justify-end">
+        <button id="modalDoneBtn" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    function applyTheme(dark) {
+      htmlEl.classList.toggle('dark', dark);
+      themeIcon.className = dark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+    }
+    const savedTheme = localStorage.getItem('pu-theme');
+    if (savedTheme === 'dark') applyTheme(true);
+    themeToggle.addEventListener('click', () => {
+      const isDark = !htmlEl.classList.contains('dark');
+      localStorage.setItem('pu-theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Typed text effect
+    const phrases = ['Data Annotation!', 'Quality Assurance!', 'Precision!', 'Remote Teams!'];
+    const typedEl = document.getElementById('typedText');
+    let pIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const word = phrases[pIdx];
+      typedEl.textContent = deleting ? word.substring(0, cIdx--) : word.substring(0, ++cIdx);
+      if (!deleting && cIdx === word.length) { deleting = true; setTimeout(typeLoop, 1600); return; }
+      if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+      setTimeout(typeLoop, deleting ? 55 : 95);
+    }
+    typeLoop();
+
+    // 8 Role Badges tailored to Om Pandurang Galande's resume
+    const rolesData = [
+      {
+        badge: 'ROLE', title: 'Data Annotation Associate (Contract)', short: 'Data Annotation Associate',
+        icon: 'fa-solid fa-tags', colorClass: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400',
+        badgeClass: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300',
+        desc: 'Freelance / Remote Data Annotation Associate (May 2026 - Present) delivering high-precision labeled datasets for machine learning training.',
+        points: ['Annotated large volumes of text and image datasets', 'Utilized Labelbox and internal annotation tools', 'Identified ambiguous data to refine project guidelines', 'Collaborated effectively in remote teams']
+      },
+      {
+        badge: 'QA', title: '98%+ Audit Accuracy', short: '98%+ Accuracy Rate',
+        icon: 'fa-solid fa-circle-check', colorClass: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400',
+        badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+        desc: 'Maintained a 98%+ accuracy rate during periodic quality audits through strong attention to detail and consistency checks.',
+        points: ['Strict adherence to complex annotation guidelines', 'Consistent QA and error-checking workflow', 'Reliable deadline management']
+      },
+      {
+        badge: 'TOOLS', title: 'Labelbox & Prodigy', short: 'Labelbox & Prodigy',
+        icon: 'fa-solid fa-screwdriver-wrench', colorClass: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400',
+        badgeClass: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300',
+        desc: 'Hands-on experience with industry-standard annotation tools to keep datasets structured, accurate, and ready for ML pipelines.',
+        points: ['Labelbox for multi-modal annotation', 'Prodigy for efficient labeling workflows', 'Google Workspace, MS Office, and Slack']
+      },
+      {
+        badge: 'DATA', title: 'Multi-Modal Data Labeling', short: 'Text, Image, Audio & Video',
+        icon: 'fa-solid fa-database', colorClass: 'bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400',
+        badgeClass: 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300',
+        desc: 'Skilled in labeling and categorizing diverse data formats for machine learning and AI system development.',
+        points: ['Text classification and NLP labeling', 'Image annotation and categorization', 'Audio and video data annotation']
+      },
+      {
+        badge: 'PLATFORMS', title: 'AI Data Platforms', short: 'Babel, Appen & Oneforma',
+        icon: 'fa-solid fa-globe', colorClass: 'bg-sky-100 text-sky-600 dark:bg-sky-900/40 dark:text-sky-400',
+        badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+        desc: 'Experienced working across leading global AI data contribution and crowd-annotation platforms.',
+        points: ['Babel Audio', 'Appen Experts', 'Oneforma']
+      },
+      {
+        badge: 'CERT', title: 'AI & ML Certifications', short: 'AI/ML & Claude 101',
+        icon: 'fa-solid fa-certificate', colorClass: 'bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400',
+        badgeClass: 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300',
+        desc: 'Completed foundational certifications and workshops focused on AI, machine learning, and data labeling best practices.',
+        points: ['Introduction to AI & Machine Learning', 'Data Labeling & Annotation Workshop', 'Claude 101 & Claude Code 101']
+      },
+      {
+        badge: 'LANG', title: 'Multilingual Communicator', short: 'Hindi, Marathi & English',
+        icon: 'fa-solid fa-language', colorClass: 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400',
+        badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+        desc: 'Strong multilingual skills enabling accurate text/audio annotation and clear communication across diverse teams.',
+        points: ['Hindi (Native)', 'Marathi (Native)', 'English (Fluent)']
+      },
+      {
+        badge: 'REMOTE', title: 'Remote-Ready Professional', short: 'Remote Collaboration',
+        icon: 'fa-solid fa-laptop-house', colorClass: 'bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400',
+        badgeClass: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+        desc: 'Proven ability to stay organized, communicate proactively, and meet strict deadlines in distributed remote environments.',
+        points: ['Effective team collaboration via Slack', 'Time management & deadline adherence', 'Clear documentation and feedback sharing']
+      }
+    ];
+
+    const rolesGrid = document.getElementById('rolesGrid');
+    const roleModal = document.getElementById('roleModal');
+    const roleModalContent = document.getElementById('roleModalContent');
+    rolesData.forEach((role, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'role-card reveal flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-left';
+      btn.style.transitionDelay = `${idx * 55}ms`;
+      btn.innerHTML = `
+        <div class="w-10 h-10 rounded-lg ${role.colorClass} flex items-center justify-center shrink-0">
+          <i class="${role.icon} text-sm"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${role.badge}</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">${role.short}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => {
+        document.getElementById('modalBadge').className = `inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-2 ${role.badgeClass}`;
+        document.getElementById('modalBadge').textContent = role.badge;
+        document.getElementById('modalTitle').textContent = role.title;
+        document.getElementById('modalDesc').textContent = role.desc;
+        document.getElementById('modalPoints').innerHTML = role.points.map(p => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i><span>${p}</span></li>`).join('');
+        roleModal.classList.remove('hidden');
+        roleModal.classList.add('flex');
+        requestAnimationFrame(() => {
+          roleModalContent.classList.remove('scale-95', 'opacity-0');
+          roleModalContent.classList.add('scale-100', 'opacity-100');
+        });
+      });
+      rolesGrid.appendChild(btn);
+    });
+
+    function closeModal() {
+      roleModalContent.classList.remove('scale-100', 'opacity-100');
+      roleModalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        roleModal.classList.add('hidden');
+        roleModal.classList.remove('flex');
+      }, 150);
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+    roleModal.addEventListener('click', e => { if (e.target === roleModal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !roleModal.classList.contains('hidden')) closeModal(); });
+
+    // Scroll Reveal Animations
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Top Scroll Progress Bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Visitor / View Counter (persisted in localStorage) with smooth count-up
+    const viewKey = 'og-portfolio-views';
+    let views = parseInt(localStorage.getItem(viewKey) || '0', 10) + 1;
+    localStorage.setItem(viewKey, String(views));
+    const viewCountEl = document.getElementById('viewCount');
+    let displayed = 0;
+    const step = Math.max(1, Math.ceil(views / 20));
+    const countTimer = setInterval(() => {
+      displayed += step;
+      if (displayed >= views) {
+        viewCountEl.textContent = views.toLocaleString();
+        clearInterval(countTimer);
+      } else {
+        viewCountEl.textContent = displayed.toLocaleString();
+      }
+    }, 35);
+  </script>
+</body>
+</html>
